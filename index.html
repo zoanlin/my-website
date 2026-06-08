@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林安安的專屬食譜</title>
+    <style>
+        /* --- 粉紅公主風 CSS --- */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #ffeef8; 
+            color: #552d4e; 
+            max-width: 850px; 
+            margin: 40px auto; 
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4); 
+            border-radius: 20px; 
+            background-image: linear-gradient(135deg, #ffeef8 0%, #fff0f5 100%); 
+        }
+
+        h1 { 
+            text-align: center; 
+            color: #d14785; 
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(209, 71, 133, 0.2); 
+            margin-bottom: 30px;
+        }
+
+        h2 { 
+            color: #e060a0; 
+            border-bottom: 3px solid #ffc0cb; 
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        #recipe-form-section {
+            background-color: #ffffff; 
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #ffc0cb; 
+        }
+
+        #form-title { color: #d14785; text-align: center; }
+
+        .form-group { margin-bottom: 18px; }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: bold; 
+            color: #b03a71; 
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 12px; 
+            box-sizing: border-box; 
+            border: 2px solid #ffd1dc; 
+            border-radius: 10px; 
+            background-color: #fffafc; 
+            transition: border-color 0.3s; 
+        }
+
+        input:focus, textarea:focus { 
+            border-color: #e060a0; 
+            outline: none; 
+        }
+
+        #submit-btn { 
+            width: 100%; 
+            padding: 15px; 
+            background-color: #ff85b3; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 1.2em; 
+            font-weight: bold;
+            border-radius: 12px;
+            transition: background-color 0.3s, transform 0.1s; 
+        }
+
+        #submit-btn:hover { 
+            background-color: #ff60a0; 
+        }
+
+        #submit-btn:active {
+            transform: scale(0.98); 
+        }
+
+        #recipe-list-section {
+            margin-top: 40px;
+        }
+
+        #recipe-list {
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 20px; 
+        }
+
+        .recipe-card { 
+            background-color: #fff;
+            border: 1px solid #ffd1dc; 
+            padding: 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 2px 10px rgba(255, 182, 193, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 5px 20px rgba(255, 182, 193, 0.4);
+        }
+
+        .recipe-card h3 { 
+            color: #d14785; 
+            margin-top: 0; 
+            border-bottom: 2px solid #ffd1dc; 
+            padding-bottom: 8px;
+            font-size: 1.5em;
+        }
+
+        .recipe-card p {
+            line-height: 1.6; 
+            font-size: 0.95em;
+        }
+
+        .recipe-card strong {
+            color: #b03a71;
+        }
+
+        .delete-btn { 
+            margin-top: 15px;
+            width: 100%;
+            background-color: #ffcccc; 
+            color: #d14785; 
+            border: 2px solid #ffb3b3; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .delete-btn:hover { 
+            background-color: #ffb3b3; 
+        }
+
+        hr { border: 0; border-top: 2px solid #ffc0cb; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>🍳 林安安的專屬食譜</h1>
+
+    <!-- 1. 建立與編輯食譜的表單區塊 -->
+    <section id="recipe-form-section">
+        <h2 id="form-title">新增食譜</h2>
+        <form id="recipe-form">
+            <!-- 食譜名稱 -->
+            <div class="form-group">
+                <label for="recipe-name">食譜名稱：</label>
+                <input type="text" id="recipe-name" placeholder="例如：阿嬤的滷肉飯" required>
+            </div>
+
+            <!-- 所需食材 -->
+            <div class="form-group">
+                <label for="recipe-ingredients">所需食材：</label>
+                <textarea id="recipe-ingredients" rows="4" placeholder="例如：&#10;五花肉 600g&#10;紅蔥頭 10顆&#10;醬油 100ml" required></textarea>
+            </div>
+
+            <!-- 作法步驟 -->
+            <div class="form-group">
+                <label for="recipe-steps">作法步驟：</label>
+                <textarea id="recipe-steps" rows="6" placeholder="例如：&#10;1. 五花肉切條備用。&#10;2. 紅蔥頭切碎爆香... " required></textarea>
+            </div>
+
+            <!-- 儲存按鈕 -->
+            <button type="submit" id="submit-btn">儲存食譜</button>
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- 2. 顯示食譜列表的區塊 -->
+    <section id="recipe-list-section">
+        <h2>我的食譜清單</h2>
+        <div id="recipe-list">
+            <!-- 這裡之後會用 JavaScript 動態把食譜塞進來，現在先放一個範例給你看 -->
+            <div class="recipe-card">
+                <h3>範例食譜：番茄炒蛋</h3>
+                <p><strong>💡 所需食材：</strong><br>番茄 2顆、雞蛋 3顆、蔥花 適量</p>
+                <p><strong>🍳 作法步驟：</strong><br>1. 雞蛋打散炒至七分熟撈出。<br>2. 爆香蔥段，加入番茄炒軟... </p>
+                <button>編輯</button>
+            </div>
+        </div>
+    </section>
+<script>
+        // 1. 抓取網頁上的 HTML 元素
+        const recipeForm = document.getElementById('recipe-form');
+        const recipeList = document.getElementById('recipe-list');
+
+        // 2. 一打開網頁時，先從 LocalStorage（小筆記本）讀取過去儲存的食譜
+        // 如果筆記本是空的，就給它一個空陣列 []
+        let savedRecipes = JSON.parse(localStorage.getItem('ananRecipes')) || [];
+
+        // 3. 建立一個專門把食譜顯示在畫面上的功能（函式）
+        function displayRecipes() {
+            // 先把現有的畫面清空，避免重複顯示
+            recipeList.innerHTML = '';
+
+            // 把筆記本裡的每一筆食譜拿出來畫在畫面上
+            savedRecipes.forEach((recipe, index) => {
+                const recipeCard = document.createElement('div');
+                recipeCard.className = 'recipe-card';
+                recipeCard.innerHTML = `
+                    <h3>${recipe.name}</h3>
+                    <p><strong>💡 所需食材：</strong><br>${recipe.ingredients.replace(/\n/g, '<br>')}</p>
+                    <p><strong>🍳 作法步驟：</strong><br>${recipe.steps.replace(/\n/g, '<br>')}</p>
+                    <button class="delete-btn" onclick="deleteRecipe(${index})">刪除食譜</button>
+                `;
+                recipeList.appendChild(recipeCard);
+            });
+        }
+
+        // 4. 監聽表單的「儲存」事件
+        recipeForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止網頁重新整理
+
+            // 取得安安輸入的內容
+            const name = document.getElementById('recipe-name').value;
+            const ingredients = document.getElementById('recipe-ingredients').value;
+            const steps = document.getElementById('recipe-steps').value;
+
+            // 把新食譜打包成一個物件
+            const newRecipe = {
+                name: name,
+                ingredients: ingredients,
+                steps: steps
+            };
+
+            // 把新食譜放進我們的暫存清單中
+            savedRecipes.push(newRecipe);
+
+            // 【核心步驟】把更新後的清單，寫入瀏覽器的 LocalStorage 筆記本裡
+            localStorage.setItem('ananRecipes', JSON.stringify(savedRecipes));
+
+            // 更新畫面顯示
+            displayRecipes();
+
+            // 清空輸入框
+            recipeForm.reset();
+        });
+
+        // 5. 建立一個專門「刪除食譜」的功能
+        window.deleteRecipe = function(index) {
+            // 從清單中刪除被點擊的那一筆食譜
+            savedRecipes.splice(index, 1);
+
+            // 【核心步驟】把刪除後的清單，重新寫入 LocalStorage 筆記本
+            localStorage.setItem('ananRecipes', JSON.stringify(savedRecipes));
+
+            // 重新更新畫面
+            displayRecipes();
+        }
+
+        // 6. 網頁一載入完成，立刻執行一次顯示食譜的功能
+        displayRecipes();
+    </script>
+</body>
+</html>
